@@ -41,13 +41,14 @@ h1{font-size:42px;margin-bottom:8px}
 <button class="henbtn" onclick="chooseHen('nexhen',this)">nexHEN</button>
 </div>
 <button class="activate" onclick="activate()">تفعيل</button>
+<button class="henbtn" style="width:100%;margin-top:12px" onclick="cancelAuto()">إلغاء التفعيل التلقائي</button>
 <script>
 var m=navigator.userAgent.match(/PlayStation\s+4[\/ ]([0-9]+\.[0-9]+)/);
 var fw=m?m[1]:null,hen='goldhen';
 var supported={'9.00':1,'13.02':1};
 var statusEl=document.getElementById('fwStatus');
 if(fw&&supported[fw]){
-  statusEl.textContent='إصدار جهازك: '+fw+' — اختار GoldHEN أو nexHEN ودوس تفعيل';
+  statusEl.textContent='إصدار جهازك: '+fw+' — اختار GoldHEN أو nexHEN ودوس تفعيل';startAuto();
 }else{
   if(fw){statusEl.textContent='إصدار جهازك '+fw+' مش من الإصدارين المدعومين هنا (9.00 و13.02). ما تحدثش جهازك.';}
   else{statusEl.textContent='ما قدرناش نتعرف على الإصدار تلقائيًا، اختاره يدويًا:';}
@@ -56,6 +57,9 @@ if(fw&&supported[fw]){
 }
 function setFw(v,el){fw=v;var btns=document.querySelectorAll('#manualFw .henbtn');for(var i=0;i<btns.length;i++){btns[i].classList.remove('active')}el.classList.add('active');statusEl.textContent='إصدار جهازك: '+fw+' — اختار GoldHEN أو nexHEN ودوس تفعيل';}
 function chooseHen(v,el){hen=v;var btns=document.querySelectorAll('#henChoice .henbtn');for(var i=0;i<btns.length;i++){btns[i].classList.remove('active')}el.classList.add('active')}
+var autoTimer=null,autoLeft=5;
+function startAuto(){if(!fw)return;autoLeft=5;statusEl.textContent='إصدار جهازك: '+fw+' — التفعيل التلقائي بعد '+autoLeft+' ثواني، دوس إلغاء لو عايز توقف';autoTimer=setInterval(function(){autoLeft--;if(autoLeft<=0){clearInterval(autoTimer);activate()}else{statusEl.textContent='إصدار جهازك: '+fw+' — التفعيل التلقائي بعد '+autoLeft+' ثواني، دوس إلغاء لو عايز توقف'}},1000)}
+function cancelAuto(){if(autoTimer){clearInterval(autoTimer);autoTimer=null;statusEl.textContent='إصدار جهازك: '+fw+' — اختار GoldHEN أو nexHEN ودوس تفعيل'}}
 function activate(){if(!fw){statusEl.textContent='اختار إصدار جهازك الأول (9.00 أو 13.02) وبعدين دوس تفعيل.';return}location.href=fw+'/index.html?hen='+hen}
 </script>
 <p style="margin-top:18px"><a href="all/index.html" style="color:#37c8ff;font-size:17px">رابط كل الإصدارات المدعومة</a></p>
