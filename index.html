@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المعلم خالد البهبيتي | PS4</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Tahoma,Arial,sans-serif;background:radial-gradient(circle at top,#1b2a6b 0,#070b1f 55%,#03040c 100%);color:#fff;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.card{width:min(680px,100%);text-align:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:28px;padding:36px 24px;box-shadow:0 24px 70px rgba(0,0,0,.45)}
+.photo{width:150px;height:150px;border-radius:50%;object-fit:cover;border:4px solid #37c8ff;margin:0 auto 18px;display:block;background:#12204d}
+h1{font-size:42px;margin-bottom:8px}
+.sub{color:#b9c7ff;font-size:19px;line-height:1.8;margin-bottom:28px}
+.buttons{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.btn{display:block;text-decoration:none;color:#fff;border-radius:20px;padding:24px 12px;font-size:24px;font-weight:bold;transition:.2s}
+.btn small{display:block;font-size:15px;font-weight:normal;opacity:.85;margin-top:6px}
+.btn:hover{transform:translateY(-3px)}
+.ps9{background:linear-gradient(135deg,#0077ff,#00c6ff)}
+.ps13{background:linear-gradient(135deg,#7b2cff,#ff2ca6)}
+.hen{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.henbtn{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:16px;font-size:20px;font-weight:bold;cursor:pointer}
+.henbtn.active{background:#ffd54a;color:#111;border-color:#ffd54a}
+.activate{width:100%;margin-top:16px;background:linear-gradient(135deg,#00c853,#00e676);color:#062b16;border:none;border-radius:20px;padding:22px;font-size:28px;font-weight:bold;cursor:pointer}
+.btn{border:none;cursor:pointer;font-family:inherit}
+.note{margin-top:26px;color:#8fa2d8;font-size:15px;line-height:1.8}
+@media(max-width:560px){.buttons{grid-template-columns:1fr}h1{font-size:34px}}
+</style>
+</head>
+<body>
+<main class="card">
+<img class="photo" src="photo.jpg" alt="صورة المعلم خالد البهبيتي" onerror="this.style.display='none'">
+<h1>المعلم خالد البهبيتي</h1>
+<p class="sub">أهلًا بيك في صفحة تعديل البلايستيشن 4</p>
+<p class="sub" id="fwStatus">جاري التعرف على إصدار جهازك…</p>
+<div class="hen" id="manualFw" style="display:none">
+<button class="henbtn" onclick="setFw('9.00',this)">9.00 Slim</button>
+<button class="henbtn" onclick="setFw('13.02',this)">13.02 Pro</button>
+</div>
+<div class="hen" id="henChoice">
+<button class="henbtn active" onclick="chooseHen('goldhen',this)">GoldHEN</button>
+<button class="henbtn" onclick="chooseHen('nexhen',this)">nexHEN</button>
+</div>
+<button class="activate" onclick="activate()">تفعيل</button>
+<script>
+var m=navigator.userAgent.match(/PlayStation\s+4[\/ ]([0-9]+\.[0-9]+)/);
+var fw=m?m[1]:null,hen='goldhen';
+var supported={'9.00':1,'13.02':1};
+var statusEl=document.getElementById('fwStatus');
+if(fw&&supported[fw]){
+  statusEl.textContent='إصدار جهازك: '+fw+' — اختار GoldHEN أو nexHEN ودوس تفعيل';
+}else{
+  if(fw){statusEl.textContent='إصدار جهازك '+fw+' مش من الإصدارين المدعومين هنا (9.00 و13.02). ما تحدثش جهازك.';}
+  else{statusEl.textContent='ما قدرناش نتعرف على الإصدار تلقائيًا، اختاره يدويًا:';}
+  document.getElementById('manualFw').style.display='grid';
+  fw=null;
+}
+function setFw(v,el){fw=v;var btns=document.querySelectorAll('#manualFw .henbtn');for(var i=0;i<btns.length;i++){btns[i].classList.remove('active')}el.classList.add('active');statusEl.textContent='إصدار جهازك: '+fw+' — اختار GoldHEN أو nexHEN ودوس تفعيل';}
+function chooseHen(v,el){hen=v;var btns=document.querySelectorAll('#henChoice .henbtn');for(var i=0;i<btns.length;i++){btns[i].classList.remove('active')}el.classList.add('active')}
+function activate(){if(!fw){statusEl.textContent='اختار إصدار جهازك الأول (9.00 أو 13.02) وبعدين دوس تفعيل.';return}location.href=fw+'/index.html?hen='+hen}
+</script>
+<p style="margin-top:18px"><a href="all/index.html" style="color:#37c8ff;font-size:17px">رابط كل الإصدارات المدعومة</a></p>
+<p class="note">ما تحدثش جهازك. التعديل بيشتغل كل مرة بعد قفلة كاملة.</p>
+</main>
+</body>
+</html>
